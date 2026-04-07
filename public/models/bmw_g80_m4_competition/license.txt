@@ -1,0 +1,11 @@
+Model Information:
+* title:	BMW G80 M4 Competition
+* source:	https://sketchfab.com/3d-models/bmw-g80-m4-competition-7467017641b24a1782f23424116159a2
+* author:	Casacade Models (https://sketchfab.com/CasacadeOperations)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "BMW G80 M4 Competition" (https://sketchfab.com/3d-models/bmw-g80-m4-competition-7467017641b24a1782f23424116159a2) by Casacade Models (https://sketchfab.com/CasacadeOperations) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

@@ -1,0 +1,404 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  /* Equal vertical rhythm between stacked homepage sections */
+  --page-section-gap: clamp(3rem, 7vw, 5.25rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-orbitron: var(--font-orbitron);
+  --font-rajdhani: var(--font-rajdhani);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: linear-gradient(135deg, #9ec8ef 0%, #ebe4ff 42%, #dce8ff 100%);
+  background-size: 250% 250%;
+  background-attachment: fixed;
+  animation: gradientShift 22s ease-in-out infinite;
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+html {
+  background: transparent;
+}
+
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.parallax-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  perspective: 800px;
+  background: transparent;
+}
+
+.parallax-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.5rem, 2vw, 1.5rem);
+  text-transform: uppercase;
+  font-family: var(--font-orbitron), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  color: #433e3e;
+  z-index: 1;
+}
+
+/* Cinematic film grain (Noomo-style depth) */
+.grain-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Agency marquee */
+.agency-marquee {
+  animation: agencyMarquee 38s linear infinite;
+}
+
+@keyframes agencyMarquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes heroScrollCue {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(2rem);
+    opacity: 1;
+  }
+}
+
+.hero-scroll-cue {
+  animation: heroScrollCue 2.2s ease-in-out infinite;
+}
+
+.parallax-line {
+
+  font-size: clamp(5rem, 8vw, 6rem);
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 120ms ease-out;
+}
+
+.fish-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.fish-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+
+.reverse-section {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Versutu Scroll Styles */
+.versutu-scroll {
+  position: relative;
+  transform-origin: top center;
+}
+
+.versutu-scroll-content {
+  position: relative;
+  background: linear-gradient(to bottom, #ffffff 0%, #fafafa 30%, #f5f5f5 60%, #fafafa 90%, #ffffff 100%);
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(67, 62, 62, 0.03) 2px,
+      rgba(67, 62, 62, 0.03) 4px
+    ),
+    radial-gradient(circle at 20% 30%, rgba(67, 62, 62, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(67, 62, 62, 0.03) 0%, transparent 50%);
+}
+
+/* Aged texture overlay */
+.versutu-aged-texture {
+  background-image: 
+    url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.4'/%3E%3C/svg%3E"),
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(67, 62, 62, 0.02) 10px,
+      rgba(67, 62, 62, 0.02) 20px
+    );
+  background-size: 200px 200px, 40px 40px;
+}
+
+/* Burnt edges for main scroll - using default colors */
+.versutu-burnt-edge-top {
+  background: linear-gradient(to bottom, 
+    #433e3e 0%,
+    #433e3e/80 20%,
+    #433e3e/60 40%,
+    #433e3e/40 60%,
+    #433e3e/20 80%,
+    transparent 100%
+  );
+  clip-path: polygon(
+    0% 0%,
+    2% 15%,
+    5% 25%,
+    10% 35%,
+    15% 40%,
+    20% 42%,
+    30% 45%,
+    50% 50%,
+    70% 45%,
+    80% 42%,
+    85% 40%,
+    90% 35%,
+    95% 25%,
+    98% 15%,
+    100% 0%
+  );
+  box-shadow: 0 4px 20px rgba(67, 62, 62, 0.2), inset 0 -2px 10px rgba(67, 62, 62, 0.15);
+}
+
+.versutu-burnt-edge-bottom {
+  background: linear-gradient(to top, 
+    #433e3e 0%,
+    #433e3e/80 20%,
+    #433e3e/60 40%,
+    #433e3e/40 60%,
+    #433e3e/20 80%,
+    transparent 100%
+  );
+  clip-path: polygon(
+    0% 100%,
+    2% 85%,
+    5% 75%,
+    10% 65%,
+    15% 60%,
+    20% 58%,
+    30% 55%,
+    50% 50%,
+    70% 55%,
+    80% 58%,
+    85% 60%,
+    90% 65%,
+    95% 75%,
+    98% 85%,
+    100% 100%
+  );
+  box-shadow: 0 -4px 20px rgba(67, 62, 62, 0.2), inset 0 2px 10px rgba(67, 62, 62, 0.15);
+}
+
+.versutu-scroll-top,
+.versutu-scroll-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+/* Background Scrolls - Using default colors */
+.versutu-bg-scroll {
+  position: absolute;
+  background: linear-gradient(to bottom, #ffffff 0%, #fafafa 50%, #ffffff 100%);
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(67, 62, 62, 0.02) 2px,
+      rgba(67, 62, 62, 0.02) 4px
+    ),
+    radial-gradient(circle at 30% 40%, rgba(67, 62, 62, 0.08) 0%, transparent 60%);
+  box-shadow: 
+    0 0 30px rgba(67, 62, 62, 0.1),
+    inset 0 0 40px rgba(67, 62, 62, 0.03),
+    0 0 0 1px rgba(67, 62, 62, 0.1);
+  border-radius: 2px;
+}
+
+.versutu-bg-scroll::before,
+.versutu-bg-scroll::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: linear-gradient(to right, 
+    transparent 0%,
+    rgba(67, 62, 62, 0.2) 10%,
+    rgba(67, 62, 62, 0.3) 20%,
+    rgba(67, 62, 62, 0.2) 30%,
+    transparent 40%,
+    transparent 60%,
+    rgba(67, 62, 62, 0.2) 70%,
+    rgba(67, 62, 62, 0.3) 80%,
+    rgba(67, 62, 62, 0.2) 90%,
+    transparent 100%
+  );
+  clip-path: polygon(
+    0% 0%,
+    3% 20%,
+    8% 40%,
+    15% 50%,
+    25% 55%,
+    50% 60%,
+    75% 55%,
+    85% 50%,
+    92% 40%,
+    97% 20%,
+    100% 0%
+  );
+}
+
+.versutu-bg-scroll::before {
+  top: 0;
+}
+
+.versutu-bg-scroll::after {
+  bottom: 0;
+  transform: rotate(180deg);
+}
+
+.versutu-bg-scroll-content {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(to bottom, 
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(250, 250, 250, 0.9) 50%,
+    rgba(255, 255, 255, 0.95) 100%
+  );
+}
+
+/* Individual scroll variations */
+.versutu-scroll-1 {
+  filter: sepia(20%) brightness(0.95) contrast(1.1);
+}
+
+.versutu-scroll-2 {
+  filter: sepia(15%) brightness(0.9) contrast(1.05);
+}
+
+.versutu-scroll-3 {
+  filter: sepia(25%) brightness(0.92) contrast(1.15);
+}
+
+/* Typewriter cursor blink animation */
+@keyframes blink {
+  0%, 50% {
+    opacity: 1;
+  }
+  51%, 100% {
+    opacity: 0;
+  }
+}
+
+/* Productivity section pulse animation */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+/* Custom scrollbar styling for productivity cards */
+.overflow-y-auto::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 10px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.overflow-y-auto::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-color-scheme: dark) {
+  .overflow-y-auto::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .overflow-y-auto::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+}
+
+/* 3D Transform utilities for productivity cards */
+.transform-gpu {
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
